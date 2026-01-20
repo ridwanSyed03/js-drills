@@ -6,16 +6,15 @@ function interestedPlayingVideoGames(){
             throw new Error("Invalid users data");
         }
 
-        for(let person in users){
-            let interested=users[person].interests[0].split(", ");
-            if(interested.includes("Playing Video Games")){
-                console.log(person);
-            }
-        }
+        return Object.entries(users).filter(([_,value])=>{
+            return (value.interests?.[0]||"").split(", ").map((item)=>item.trim()).includes("Playing Video Games")
+        }).map(([key])=>key);
     }
     catch(err){
         console.error("error is:",err.message);
     }
 }
 
-interestedPlayingVideoGames();
+let result=interestedPlayingVideoGames();
+
+console.log(result);

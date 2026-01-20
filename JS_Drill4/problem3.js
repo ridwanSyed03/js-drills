@@ -6,15 +6,13 @@ function printMastersUsers(){
             throw new Error("Invalid users data");
         }
         
-        for(let person in users){
-            if(users[person].qualification=="Masters"){
-                console.log(person);
-            }
-        }
+        return Object.entries(users).filter(([_,value])=>value.qualification==="Masters").map(([key])=>key);
     }
     catch(err){
         console.log("error is:",err.message);
     }
 }
 
-printMastersUsers();
+let result=printMastersUsers();
+
+console.log(result);

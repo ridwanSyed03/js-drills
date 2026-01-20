@@ -5,16 +5,14 @@ function printGermanyUsers(){
         if(!users||typeof users!=="object") {
             throw new Error("Invalid users data");
         }
-        
-        for(let person in users){
-            if(users[person].nationality=="Germany"){
-                console.log(person);
-            }
-        }
+
+        return Object.entries(users).filter(([_,value])=>value.nationality==="Germany").map(([key])=>key);
     }
     catch(err){
         console.error("error is:",err.message);
     }
 }
 
-printGermanyUsers();
+let result=printGermanyUsers();
+
+console.log(result);
