@@ -10,40 +10,37 @@ function findSalariesOfEachRole(){
         if (!data.data||!Array.isArray(data.data)||data.data.length===0) {
             throw new Error("data.data is empty or not an array");
         }
-        
-        for(let person of data.data){
-            let role=person["hr"][0];
-            let salary=person["hr"][1];
-            if(!salariesOfEachRole.hasOwnProperty(role)){
-                salariesOfEachRole[role]=[];
-            }
-            salariesOfEachRole[role].push(salary);
-        }
+
+        return data.data.reduce((acc,curr)=>{
+            let role=curr?.hr[0];
+            let salary=curr?.hr[1];
+
+            if(!acc[role]) acc[role]=[];
+            acc[role].push(salary);
+
+            return acc;
+        },salariesOfEachRole)
     }
     catch(err){
         console.error("error:",err.message);
         return {};
     }
-
-    return salariesOfEachRole;
 }
 
 
 function findAvgSalaryOfEachRole(salariesOfEachRole){
     let avgSalaryOfEachRole={};
 
-    for(let role in salariesOfEachRole){
-        let sumSalary=0.0;
+    return Object.entries(salariesOfEachRole).map(([role,salaries])=>{
+        let totalSum=salaries.reduce((acc,curr)=>acc=acc+parseFloat(curr.substring(1)),0);
+        console.log(totalSum);
+        let avgSalary=totalSum/salaries.length;
 
-        for(let salary of salariesOfEachRole[role]){
-            sumSalary+=parseFloat(salary.substring(1));
+        return{
+            role,
+            avgSalary
         }
-
-        let avgSalary=sumSalary/(salariesOfEachRole[role].length);
-        avgSalaryOfEachRole[role]=avgSalary;
-    }
-
-    return avgSalaryOfEachRole;
+    });
 }
 
 let salariesOfEachRole=findSalariesOfEachRole();

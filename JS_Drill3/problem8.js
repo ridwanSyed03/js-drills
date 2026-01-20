@@ -10,13 +10,16 @@ function logCityAndCountry(){
             throw new Error("Array is empty");
         }
         
-        for(let person of arrayOfObjects){
-            console.log(person.city+" "+person.country);
-        }
+        return arrayOfObjects.map((person)=>({
+            "city":person.city,
+            "country":person.country
+        }));
     }
     catch(err){
         console.error("error is:",err.message);
     }
 }
 
-logCityAndCountry();
+let result=logCityAndCountry();
+
+console.log(result);

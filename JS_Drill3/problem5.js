@@ -2,8 +2,6 @@ const arrayOfObjects= require('./Js_drill_3');
 
 function printAges(){
     try{
-        let ages=[];
-
         if (!arrayOfObjects||!Array.isArray(arrayOfObjects)) {
             throw new Error("Input data is not an array");
         }
@@ -11,9 +9,7 @@ function printAges(){
             throw new Error("Array is empty");
         }
 
-        for(let person of arrayOfObjects){
-            ages.push(person.age);
-        }
+        return arrayOfObjects.map(person=>person.age);
     }
     catch(err){
         console.error("error is:",err.message);
@@ -21,4 +17,6 @@ function printAges(){
     }
 }
 
-console.log(ages);
+let result=printAges();
+
+console.log(result);

@@ -1,8 +1,6 @@
 const arrayOfObjects= require('./Js_drill_3');
 
 function firstHobby(){
-    let hobbies=[];
-
     try{
 
         if (!arrayOfObjects||!Array.isArray(arrayOfObjects)) {
@@ -12,16 +10,12 @@ function firstHobby(){
             throw new Error("Array is empty");
         }
         
-        for(let person of arrayOfObjects){
-            hobbies.push(person["hobbies"][0]);
-        }
+        return arrayOfObjects.map(person=>person.hobbies[0]);
     }
     catch(err){
         console.error("error is:",err.message);
         return [];
     }
-
-    return hobbies;
 }
 
 let result=firstHobby();

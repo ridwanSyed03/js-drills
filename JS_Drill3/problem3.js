@@ -1,7 +1,6 @@
 const arrayOfObjects= require('./Js_drill_3');
 
 function studentsInAustralia(){
-    let students=[];
 
     try{
         if (!arrayOfObjects||!Array.isArray(arrayOfObjects)) {
@@ -11,18 +10,13 @@ function studentsInAustralia(){
             throw new Error("Array is empty");
         }
         
-        for(let person of arrayOfObjects){
-            if(person.isStudent===true&&person.country=="Australia"){
-                students.push(person.name);
-            }
-        }
+        return arrayOfObjects.filter(person=>person.country==="Australia"&&person.isStudent===true);
+
     }
     catch(err){
         console.error("error is:",err.message);
         return [];
     }
-
-    return students;
 }
 
 let result=studentsInAustralia();

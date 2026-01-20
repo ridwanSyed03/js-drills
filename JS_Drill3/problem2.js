@@ -11,22 +11,18 @@ function hobbies(){
             throw new Error("Array is empty");
         }
 
-        for(let person of arrayOfObjects){
-            let age=person.age;
-            if(!hobbiesByAge.hasOwnProperty(age)){
-                hobbiesByAge[age]=[];
-            }
-            if(person.hasOwnProperty("hobbies")){
-                hobbiesByAge[age].push(...person.hobbies)
-            }
-        }
+        return arrayOfObjects.reduce((acc,curr)=>{
+            let age=curr.age;
+            if(!acc[age]) acc[age]=[];
+            if(curr.hasOwnProperty("hobbies")) acc[age].push(...curr.hobbies);
+
+            return acc;
+        },hobbiesByAge);
     }
     catch(err){
         console.error("error is:",err.message);
         return {};
     }
-
-    return hobbiesByAge;
 }
 
 let result=hobbies();

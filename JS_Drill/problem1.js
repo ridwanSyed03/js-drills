@@ -1,8 +1,9 @@
 const data = require('./JS_drill.js');
 
 function groupPeopleBasedOnRole(){
+    let groupedData = {};
+
     try{
-        let groupedData = {};
 
         if (!data||typeof data!=="object") {
             throw new Error("Data is not an object");
@@ -10,24 +11,24 @@ function groupPeopleBasedOnRole(){
         if (!data.data||!Array.isArray(data.data)||data.data.length===0) {
             throw new Error("data.data is empty or not an array");
         }
-        
-        for(let person of data.data){
-            let role=person['hr'][0];
-            
-            if(!groupedData.hasOwnProperty(person['hr'][0])){
-                groupedData[role]=[];
-            }
-            groupedData[role].push(person["name"][0]);
-        }
+
+        return data.data.reduce((acc,curr)=>{
+            let role=curr?.hr[0];
+            let name=curr?.name[0];
+
+            if(!role||!name) return acc;
+
+            if(!acc[role]) acc[role]=[];
+            acc[role].push(name);
+
+            return acc;
+        },groupedData);
     }
     catch(err){
         console.error(err.message);
         return {};
     }
-
-    return groupedData;
 }
 
 let result=groupPeopleBasedOnRole();
-
 console.log(result);

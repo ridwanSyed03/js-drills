@@ -10,15 +10,17 @@ function printNameEmail(){
         throw new Error("Array is empty");
     }
 
-    for(let person of arrayOfObjects){
-        if(person.age==25){
-            console.log(person.name+" "+person.email);
-        }
-    }
+    return arrayOfObjects.filter(person=>person.age===25).map((person)=>({
+        "name":person.name,
+        "email":person.email
+    }));
+    
    }
    catch(err){
     console.error("error is:",err.message);
    }
 }
 
-printNameEmail();
+let result=printNameEmail();
+
+console.log(result);
